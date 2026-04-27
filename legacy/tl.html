@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trial</title>
+</head>
+<body>
+    <form action="tladd.php" method="post">
+        <fieldset>
+            <legend>Details</legend>
+            <label for="pname">Person Name: </label>
+            <input type="text" name="pname"><br><br>
+            <label for="pid">Person id: </label>
+            <input type="number" name="pid"><br><br>
+            <label for="gender">Gender: </label>
+            <select name="gender">
+                <option name="male">Male</option>
+                <option name="female">Female</option>
+                <option name="other">Other</option>
+            </select>
+            <label for="email">Email: </label>
+            <input type="email" name="email"><br><br>
+            <label for="phone">Phone: </label>
+            <input type="number" name="phone"><br><br>
+            <label for="address">Address: </label>
+            <textarea name="address"></textarea><br><br>
+            <button type="submit">Add</button>
+            <form action="tlview.php" method="post">
+                <button type="submit">View Customers</button>
+            </form>
+        </fieldset>
+    </form>
+</body>
+</html>

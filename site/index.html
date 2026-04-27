@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FlowLedger is a PHP and MySQL showcase project presented through a clean static site for GitHub Pages.">
+    <title>FlowLedger | PHP Stack Showcase</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="site-shell">
+            <a class="brand-mark" href="index.html">
+                <span class="brand-chip" aria-hidden="true"></span>
+                <span class="brand-copy">
+                    <strong>FlowLedger</strong>
+                    <span>PHP, MySQL, HTML, CSS, JavaScript</span>
+                </span>
+            </a>
+            <nav class="site-nav" aria-label="Primary">
+                <a class="nav-link" href="index.html" aria-current="page">Home</a>
+                <a class="nav-link" href="workflows.html">Workflows</a>
+                <a class="nav-link" href="architecture.html">Architecture</a>
+                <a class="nav-link" href="code.html">Code</a>
+                <a class="nav-link" href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-shell">
+        <section class="hero-grid">
+            <article class="hero-copy site-panel">
+                <p class="eyebrow">Project overview</p>
+                <h1 class="hero-title">A compact showcase for a PHP customer-record workflow.</h1>
+                <p class="lead">FlowLedger presents a small full-stack pattern: collect customer data in a form, validate it in PHP, insert it into MySQL with prepared statements, and review stored records in a listing screen. The public site documents the implementation cleanly, while the local backend in this repo remains executable.</p>
+                <div class="hero-actions">
+                    <a class="button primary" href="workflows.html">View workflows</a>
+                    <a class="button ghost" href="code.html">Review backend code</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <strong>Frontend</strong>
+                        <span>Static HTML, CSS, and light JavaScript for GitHub Pages deployment.</span>
+                    </div>
+                    <div class="hero-stat">
+                        <strong>Backend</strong>
+                        <span>PHP handlers with centralized connection setup and safer inserts.</span>
+                    </div>
+                    <div class="hero-stat">
+                        <strong>Data</strong>
+                        <span>MySQL schema for customer records with a direct form-to-table mapping.</span>
+                    </div>
+                </div>
+            </article>
+
+            <aside class="info-panel">
+                <p class="eyebrow">At a glance</p>
+                <div class="mini-grid">
+                    <div class="mini-cell">
+                        <strong>Primary focus</strong>
+                        <p>PHP form handling and MySQL persistence.</p>
+                    </div>
+                    <div class="mini-cell">
+                        <strong>Public deploy</strong>
+                        <p>Static GitHub Pages site under <span class="inline-code">site/</span>.</p>
+                    </div>
+                    <div class="mini-cell">
+                        <strong>Local runtime</strong>
+                        <p>Backend demo under <span class="inline-code">backend/</span>.</p>
+                    </div>
+                    <div class="mini-cell">
+                        <strong>Legacy source</strong>
+                        <p>Original classroom files preserved in <span class="inline-code">legacy/</span>.</p>
+                    </div>
+                </div>
+            </aside>
+        </section>
+
+        <section class="section-block">
+            <p class="section-label">Stack</p>
+            <h2 class="section-heading">The repo is organized around one clear implementation path.</h2>
+            <div class="feature-grid">
+                <article class="feature-block">
+                    <h3>Input layer</h3>
+                    <p>The customer form captures ID, names, gender, contact details, and address data in a shape that matches the database schema directly.</p>
+                    <div class="token-row">
+                        <span class="token">HTML5</span>
+                        <span class="token">CSS3</span>
+                    </div>
+                </article>
+                <article class="feature-block">
+                    <h3>Server layer</h3>
+                    <p>The backend validates required fields, normalizes input, and writes through prepared statements instead of raw interpolated SQL.</p>
+                    <div class="token-row">
+                        <span class="token alt">PHP</span>
+                        <span class="token alt">mysqli</span>
+                    </div>
+                </article>
+                <article class="feature-block">
+                    <h3>Storage layer</h3>
+                    <p>A single customer table keeps the demo focused and makes the insert and list workflows easy to inspect in code and in SQL.</p>
+                    <div class="token-row">
+                        <span class="token alt">MySQL</span>
+                        <span class="token">SQL schema</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <p class="section-label">Repository layout</p>
+            <div class="detail-grid">
+                <article class="detail-card">
+                    <strong>`site/`</strong>
+                    <p>The public-facing GitHub Pages build. It explains the workflows, structure, and code without relying on a server runtime.</p>
+                </article>
+                <article class="detail-card">
+                    <strong>`backend/`</strong>
+                    <p>The local PHP/MySQL demo, including a connection helper, a create handler, a listing page, a schema file, and notes.</p>
+                </article>
+                <article class="detail-card">
+                    <strong>`legacy/`</strong>
+                    <p>The original imported files. They are kept for reference but removed from the published project surface.</p>
+                </article>
+                <article class="detail-card">
+                    <strong>`README.md`</strong>
+                    <p>The handoff document for deployment and local setup, written for someone reviewing or running the project later.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <p class="section-label">Source archive</p>
+            <div class="gallery-grid">
+                <figure>
+                    <img src="assets/book1.jpg" alt="Original bookstore asset from the first version of the repository">
+                    <figcaption>Original repository asset retained as part of the project history.</figcaption>
+                </figure>
+                <figure>
+                    <img src="assets/book5.jpg" alt="Book image retained from the original prototype">
+                    <figcaption>The current project no longer presents a bookstore UI, but the earlier source material is still acknowledged.</figcaption>
+                </figure>
+            </div>
+            <div class="gallery-note">
+                <p>This site is the final published presentation. The content here is intended to be complete as-is, with no placeholder copy left for later editing.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-shell footer-grid">
+            <div>
+                <p>FlowLedger is published as a static documentation-style showcase for a PHP-first project structure.</p>
+            </div>
+            <div>
+                <small>Run <span class="inline-code">backend/index.php</span> locally to use the executable demo.</small>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Form</title>
+</head>
+<body>
+<h2>Customer Information Form</h2>
+<form action="addcustomer.php" method="post">
+<label for="customer_id">Customer ID:</label>
+<input type="text" name="customer_id" required><br><br>
+<label for="first_name">First Name:</label>
+<input type="text" name="first_name" required><br><br>
+<label for="last_name">Last Name:</label>
+<input type="text" name="last_name" required><br><br>
+<label for="gender">Gender:</label>
+<select name="gender" required>
+<option value="Male">Male</option>
+<option value="Female">Female</option>
+<option value="Other">Other</option>
+</select><br><br>
+<label for="email">Email:</label>
+<input type="email" name="email" required><br><br>
+<label for="phone">Phone Number:</label>
+<input type="text" name="phone" required><br><br>
+<label for="address">Address:</label>
+<textarea name="address" required></textarea><br><br>
+<button type="submit">Add</button>
+</form>
+<br>
+<form action="viewcustomers.php" method="post">
+<button type="submit">View Customers</button>
+</form>
+</body>
+</html>

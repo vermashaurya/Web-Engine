@@ -2,37 +2,71 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="0; url=site/index.html">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Online Book Store</title>
-    <link rel="stylesheet" href="styles.css">
+    <title>FlowLedger Showcase</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #f3f0e8;
+            --ink: #111111;
+            --accent: #ff5a36;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            background:
+                linear-gradient(135deg, rgba(255, 90, 54, 0.12), transparent 48%),
+                repeating-linear-gradient(
+                    0deg,
+                    transparent 0,
+                    transparent 32px,
+                    rgba(17, 17, 17, 0.06) 32px,
+                    rgba(17, 17, 17, 0.06) 33px
+                ),
+                var(--bg);
+            color: var(--ink);
+            font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+        }
+
+        main {
+            max-width: 640px;
+        }
+
+        h1 {
+            margin: 0 0 12px;
+            font-size: clamp(2.4rem, 7vw, 4.8rem);
+            line-height: 0.92;
+            text-transform: uppercase;
+        }
+
+        p {
+            margin: 0 0 20px;
+            max-width: 42ch;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 2px;
+        }
+    </style>
 </head>
 <body>
-    <header>
-        <h1>Welcome to the Online Book Store</h1>
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="books.html">Books</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
     <main>
-        <section>
-            <h2>Our Collection</h2>
-            <p>Discover a variety of books from different genres. Find your next read here!</p>
-            <div class="image-grid">
-                <img src="assets/book1.jpg" alt="Book 1">
-                <img src="assets/book2.jpg" alt="Book 2">
-                <img src="assets/book3.jpg" alt="Book 3">
-                <img src="assets/book4.jpg" alt="Book 4">
-                <img src="assets/book5.jpg" alt="Book 5">
-                <img src="assets/book6.jpg" alt="Book 6">
-            </div>
-        </section>
+        <h1>Redirecting to FlowLedger</h1>
+        <p>This repository now publishes from the static showcase in <code>site/</code>. If the redirect does not trigger, open <a href="site/index.html">the public entry point</a>.</p>
     </main>
-    <footer>
-        <p>&copy; 2024 Online Book Store</p>
-    </footer>
 </body>
 </html>

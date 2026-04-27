@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About the FlowLedger repository and local PHP setup path.">
+    <title>FlowLedger | Contact and About</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="site-shell">
+            <a class="brand-mark" href="index.html">
+                <span class="brand-chip" aria-hidden="true"></span>
+                <span class="brand-copy">
+                    <strong>FlowLedger</strong>
+                    <span>PHP, MySQL, HTML, CSS, JavaScript</span>
+                </span>
+            </a>
+            <nav class="site-nav" aria-label="Primary">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="workflows.html">Workflows</a>
+                <a class="nav-link" href="architecture.html">Architecture</a>
+                <a class="nav-link" href="code.html">Code</a>
+                <a class="nav-link" href="contact.html" aria-current="page">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-shell">
+        <section class="page-banner">
+            <p class="section-label">About</p>
+            <h1 class="page-title">This repository is meant to be reviewed, not explained away.</h1>
+            <p class="page-intro">The published site focuses on readable project presentation. The backend folder keeps the executable PHP implementation intact for local inspection.</p>
+        </section>
+
+        <section class="two-column">
+            <article class="contact-strip">
+                <h3>What is in the repo</h3>
+                <ul class="list">
+                    <li><span class="inline-code">site/</span> contains the final public-facing pages.</li>
+                    <li><span class="inline-code">backend/</span> contains the runnable PHP/MySQL demo.</li>
+                    <li><span class="inline-code">legacy/</span> contains earlier coursework imports.</li>
+                    <li><span class="inline-code">README.md</span> documents setup and structure.</li>
+                </ul>
+            </article>
+
+            <article class="contact-strip">
+                <h3>Why it is structured this way</h3>
+                <p>GitHub Pages is a good publishing surface for documentation and presentation, but it does not execute PHP. Separating the public site from the backend keeps the repo honest and makes the PHP work easier to understand.</p>
+            </article>
+        </section>
+
+        <section class="section-block">
+            <p class="section-label">Local backend run path</p>
+            <div class="repo-slab">
+                <h3>Setup checklist</h3>
+                <p>Import <span class="inline-code">backend/sql/schema.sql</span>, update <span class="inline-code">backend/config.php</span> with local credentials, then serve <span class="inline-code">backend/</span> through your PHP stack. The public site does not need any of those steps to work.</p>
+                <div class="token-row">
+                    <span class="token outline">XAMPP</span>
+                    <span class="token outline">MAMP</span>
+                    <span class="token outline">Laragon</span>
+                    <span class="token outline">php -S</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-shell footer-grid">
+            <div>
+                <p>FlowLedger is ready to push as a static project presentation with a real local backend attached to it.</p>
+            </div>
+            <div>
+                <small>The content on these pages is final, not placeholder copy.</small>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

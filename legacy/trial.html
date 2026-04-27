@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Information Form</title>
+</head>
+<body>
+    <h2>Customer Information Form</h2>
+    <form action="trial1.php" method="post">
+        <fieldset>
+            <legend>Details</legend>
+            <label id = "cid" for="cid">Customer ID:</label>
+            <input type="number" name="cid"><br><br>
+            <label for="fname">First Name:</label>
+            <input id="fname" type="text" name="fname"><br><br>
+            <label for="lname">Last Name:</label>
+            <input type="text" name="lname"><br><br>
+            <label for="gender">Gender:</label>
+            <select name="gender">
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+            </select><br><br>
+            <label for="email">Email:</label>
+            <input type="email" name="email"><br><br>
+            <label for="phone">Phone Number:</label>
+            <input type="number" name="phone"><br><br>
+            <label for="address">Address:</label>
+            <textarea name="address"></textarea><br><br>
+
+            <button type="submit" onclick = validateForm(event)>Add</button>
+        </fieldset>
+    </form>
+    <script>
+        function validateForm(event) {
+            event.preventDefault();
+
+            const custid = document.getElementById("cid").value;
+            const firstname = document.getElementById("fname").value;
+            let message = "";
+
+            if(firstname.trim()==="") {
+                message += "First Name cannot be empty";
+            }
+            cidreg = /^(2[5-9]|[34][0-9]|50)$/;
+            if(!cidreg.test(custid)) {
+                message += "customer id has to be between 25 and 50";
+            }
+
+            if(message) {
+                alert(message);
+            }
+            else {
+                alert("Form submitted succesfully");
+            }
+        }
+    </script>
+</body>
+</html>
