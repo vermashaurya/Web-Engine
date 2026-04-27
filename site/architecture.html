@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Architecture overview for the FlowLedger PHP and MySQL project.">
+    <title>FlowLedger | Architecture</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="site-shell">
+            <a class="brand-mark" href="index.html">
+                <span class="brand-chip" aria-hidden="true"></span>
+                <span class="brand-copy">
+                    <strong>FlowLedger</strong>
+                    <span>PHP, MySQL, HTML, CSS, JavaScript</span>
+                </span>
+            </a>
+            <nav class="site-nav" aria-label="Primary">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="workflows.html">Workflows</a>
+                <a class="nav-link" href="architecture.html" aria-current="page">Architecture</a>
+                <a class="nav-link" href="code.html">Code</a>
+                <a class="nav-link" href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-shell">
+        <section class="page-banner">
+            <p class="section-label">Architecture</p>
+            <h1 class="page-title">The repo is split into a publishable static layer and a runnable PHP layer.</h1>
+            <p class="page-intro">This keeps GitHub Pages clean while preserving a real backend implementation for local use and review.</p>
+        </section>
+
+        <section class="manifest-grid">
+            <article class="manifest-item">
+                <strong>`site/`</strong>
+                <p>Static HTML pages, a shared stylesheet, and the published narrative for the project.</p>
+            </article>
+            <article class="manifest-item">
+                <strong>`backend/`</strong>
+                <p>Local PHP demo pages, the database helper, configuration, SQL schema, and workflow notes.</p>
+            </article>
+            <article class="manifest-item">
+                <strong>`legacy/`</strong>
+                <p>Imported exercises from earlier work, removed from the main surface but still retained in the repository.</p>
+            </article>
+            <article class="manifest-item">
+                <strong>Root redirect</strong>
+                <p>The root <span class="inline-code">index.html</span> forwards visitors into the static showcase for a clean Pages deploy.</p>
+            </article>
+        </section>
+
+        <section class="section-block">
+            <p class="section-label">Core contract</p>
+            <div class="matrix-grid">
+                <article class="matrix-card">
+                    <strong>Create customer</strong>
+                    <p>Accepts a customer payload and stores it after validation through a prepared statement.</p>
+                </article>
+                <article class="matrix-card">
+                    <strong>List customers</strong>
+                    <p>Reads the stored rows from the <span class="inline-code">customers</span> table and renders them in a table view.</p>
+                </article>
+                <article class="matrix-card">
+                    <strong>Database setup</strong>
+                    <p>The schema lives in <span class="inline-code">backend/sql/schema.sql</span> and defines a single table with a timestamp.</p>
+                </article>
+                <article class="matrix-card">
+                    <strong>Connection setup</strong>
+                    <p>The connection is centralized in <span class="inline-code">backend/database.php</span> and reads settings from <span class="inline-code">backend/config.php</span>.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <p class="section-label">Running locally</p>
+            <div class="two-column">
+                <article class="info-panel">
+                    <strong>Setup steps</strong>
+                    <ol class="list">
+                        <li>Import <span class="inline-code">backend/sql/schema.sql</span> into MySQL.</li>
+                        <li>Set local credentials in <span class="inline-code">backend/config.php</span>.</li>
+                        <li>Serve the <span class="inline-code">backend/</span> directory through PHP.</li>
+                        <li>Open <span class="inline-code">backend/index.php</span> in the browser.</li>
+                    </ol>
+                </article>
+                <article class="info-panel">
+                    <table class="api-table">
+                        <thead>
+                            <tr>
+                                <th>Concern</th>
+                                <th>Current choice</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Public hosting</td>
+                                <td>GitHub Pages with static files from the repository.</td>
+                            </tr>
+                            <tr>
+                                <td>Server runtime</td>
+                                <td>Local PHP execution using the cleaned backend files.</td>
+                            </tr>
+                            <tr>
+                                <td>Persistence</td>
+                                <td>MySQL customer table with one simple entity model.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-shell footer-grid">
+            <div>
+                <p>The project structure is small enough to understand quickly and explicit enough to review seriously.</p>
+            </div>
+            <div>
+                <small>The published site and the backend demo no longer compete for the same role.</small>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

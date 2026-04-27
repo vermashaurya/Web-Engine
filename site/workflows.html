@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Workflow breakdown for the FlowLedger PHP customer record project.">
+    <title>FlowLedger | Workflows</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="site-shell">
+            <a class="brand-mark" href="index.html">
+                <span class="brand-chip" aria-hidden="true"></span>
+                <span class="brand-copy">
+                    <strong>FlowLedger</strong>
+                    <span>PHP, MySQL, HTML, CSS, JavaScript</span>
+                </span>
+            </a>
+            <nav class="site-nav" aria-label="Primary">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="workflows.html" aria-current="page">Workflows</a>
+                <a class="nav-link" href="architecture.html">Architecture</a>
+                <a class="nav-link" href="code.html">Code</a>
+                <a class="nav-link" href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-shell">
+        <section class="page-banner">
+            <p class="section-label">Workflow breakdown</p>
+            <h1 class="page-title">Three pages define the main behavior of the project.</h1>
+            <p class="page-intro">The backend is intentionally small. Each workflow below maps to a real file in the repository and a clear responsibility in the stack.</p>
+        </section>
+
+        <section class="workflow-grid">
+            <article class="workflow-card">
+                <header>
+                    <h3>Customer intake form</h3>
+                    <span class="step-index">01</span>
+                </header>
+                <p>The entry form lives in the local PHP demo and captures the fields required to create a customer record.</p>
+                <ul class="list">
+                    <li>Collects customer ID, first name, last name, gender, email, phone, and address.</li>
+                    <li>Uses a straightforward form layout so the request body is easy to inspect and test.</li>
+                    <li>Acts as the starting point for the create workflow in the local backend.</li>
+                </ul>
+                <pre><code>POST /customers
+customer_id=C-104
+first_name=Leah
+last_name=Morris
+gender=Female
+email=leah@example.com</code></pre>
+            </article>
+
+            <article class="workflow-card">
+                <header>
+                    <h3>Validation and insert</h3>
+                    <span class="step-index">02</span>
+                </header>
+                <p>The create handler normalizes incoming input, checks required fields, validates email format, and rejects very short phone values before inserting.</p>
+                <ul class="list">
+                    <li>Uses a dedicated database helper for connection setup.</li>
+                    <li>Writes through prepared statements with bound parameters.</li>
+                    <li>Returns a success or error state in the local UI.</li>
+                </ul>
+                <pre><code>INSERT INTO customers
+(customer_id, first_name, last_name, gender, email, phone, address)
+VALUES (?, ?, ?, ?, ?, ?, ?)</code></pre>
+            </article>
+
+            <article class="workflow-card">
+                <header>
+                    <h3>Customer listing</h3>
+                    <span class="step-index">03</span>
+                </header>
+                <p>The listing page reads saved records from MySQL and renders them in a tabular view for quick review.</p>
+                <ul class="list">
+                    <li>Selects customer fields plus the creation timestamp.</li>
+                    <li>Orders records by most recent creation time first.</li>
+                    <li>Completes the round trip from form input to stored record output.</li>
+                </ul>
+                <pre><code>SELECT customer_id, first_name, last_name, gender, email, phone, address, created_at
+FROM customers
+ORDER BY created_at DESC</code></pre>
+            </article>
+        </section>
+
+        <section class="section-block">
+            <p class="section-label">Operational summary</p>
+            <div class="two-column">
+                <article class="info-panel">
+                    <strong>What the published site communicates</strong>
+                    <p>This project shows that the frontend, backend, and database layers are separated cleanly. The public site is not a fake app shell. It is the final presentation layer for the repository.</p>
+                </article>
+                <article class="info-panel">
+                    <strong>What the local backend demonstrates</strong>
+                    <p>The local runtime proves the core PHP workflow is functional: the form sends data, the handler validates and inserts it, and the listing page reads it back from MySQL.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-shell footer-grid">
+            <div>
+                <p>The workflow set is deliberately small so the PHP implementation remains readable.</p>
+            </div>
+            <div>
+                <small>The local demo files are in <span class="inline-code">backend/</span>.</small>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

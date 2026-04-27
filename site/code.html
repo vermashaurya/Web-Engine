@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Code-level summary of the FlowLedger PHP backend.">
+    <title>FlowLedger | Code</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="site-shell">
+            <a class="brand-mark" href="index.html">
+                <span class="brand-chip" aria-hidden="true"></span>
+                <span class="brand-copy">
+                    <strong>FlowLedger</strong>
+                    <span>PHP, MySQL, HTML, CSS, JavaScript</span>
+                </span>
+            </a>
+            <nav class="site-nav" aria-label="Primary">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="workflows.html">Workflows</a>
+                <a class="nav-link" href="architecture.html">Architecture</a>
+                <a class="nav-link" href="code.html" aria-current="page">Code</a>
+                <a class="nav-link" href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-shell">
+        <section class="page-banner">
+            <p class="section-label">Code summary</p>
+            <h1 class="page-title">The cleaned backend removes the weakest parts of the original exercises.</h1>
+            <p class="page-intro">The main improvements are configuration separation, centralized database access, validation before insert, and prepared statements for database writes.</p>
+        </section>
+
+        <section class="code-grid">
+            <article class="code-card">
+                <header>
+                    <h3>Configuration</h3>
+                    <span class="step-index">01</span>
+                </header>
+                <p>Database settings are isolated in one file so credentials are not repeated across handlers.</p>
+                <pre><code>return [
+    'db_host' => '127.0.0.1',
+    'db_port' => 3306,
+    'db_name' => 'flowledger',
+    'db_user' => 'root',
+    'db_password' => '',
+];</code></pre>
+            </article>
+
+            <article class="code-card">
+                <header>
+                    <h3>Insert path</h3>
+                    <span class="step-index">02</span>
+                </header>
+                <p>The create handler builds a normalized payload, validates it, prepares the SQL statement, then binds values in the expected column order.</p>
+                <pre><code>$statement = $connection->prepare(
+    'INSERT INTO customers
+    (customer_id, first_name, last_name, gender, email, phone, address)
+    VALUES (?, ?, ?, ?, ?, ?, ?)'
+);</code></pre>
+            </article>
+
+            <article class="code-card">
+                <header>
+                    <h3>Read path</h3>
+                    <span class="step-index">03</span>
+                </header>
+                <p>The listing page keeps the read query simple and focuses on returning a complete view of each customer record.</p>
+                <pre><code>$result = $connection->query(
+    'SELECT customer_id, first_name, last_name, gender, email, phone, address, created_at
+     FROM customers
+     ORDER BY created_at DESC'
+);</code></pre>
+            </article>
+        </section>
+
+        <section class="section-block">
+            <p class="section-label">What changed</p>
+            <div class="two-column">
+                <article class="info-panel">
+                    <strong>Removed problems</strong>
+                    <ul class="list">
+                        <li>Hard-coded credentials inside action files.</li>
+                        <li>Duplicate PHP variants that did the same job inconsistently.</li>
+                        <li>Malformed or incomplete exercise files in the main project root.</li>
+                    </ul>
+                </article>
+                <article class="info-panel">
+                    <strong>Current state</strong>
+                    <ul class="list">
+                        <li>One cleaned create flow.</li>
+                        <li>One cleaned list flow.</li>
+                        <li>One schema file and one connection helper.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-shell footer-grid">
+            <div>
+                <p>The public site summarizes the implementation directly, without requiring readers to dig through raw source first.</p>
+            </div>
+            <div>
+                <small>The full cleaned files remain in <span class="inline-code">backend/</span>.</small>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
