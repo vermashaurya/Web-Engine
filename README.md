@@ -34,3 +34,11 @@ The original repository mixed a simple bookstore site with several classroom PHP
 - `site/` is presentable to the public.
 - `backend/` shows a coherent PHP implementation path.
 - `legacy/` keeps the old exercises available without letting them define the project.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE). 
+<br><br> Copyright (c) 2026 <br>
+<img src="name-geo3.avif" alt="Logo" width="600"/>  <br> <br>
+[![License](https://img.shields.io/github/license/vermashaurya/ai-math-logic)](LICENSE) <br>
+Feel free to take inspiration. <br>Happy Coding!
