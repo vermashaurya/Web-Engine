@@ -77,7 +77,7 @@ pre,
 .brand-mark {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
+    gap: 34px;
     text-decoration: none;
     min-width: 0;
 }
@@ -171,7 +171,6 @@ main {
 .info-panel,
 .matrix-card,
 .manifest-item,
-.contact-strip,
 .repo-slab,
 .gallery-note,
 .gallery-grid figure,
@@ -190,7 +189,6 @@ main {
 .info-panel,
 .matrix-card,
 .manifest-item,
-.contact-strip,
 .repo-slab,
 .gallery-note,
 .detail-card {
@@ -237,7 +235,6 @@ main {
 .code-card p,
 .matrix-card p,
 .manifest-item p,
-.contact-strip p,
 .repo-slab p,
 .gallery-note p,
 .detail-card p,
@@ -353,8 +350,7 @@ small {
 .feature-block h3,
 .workflow-card h3,
 .code-card h3,
-.repo-slab h3,
-.contact-strip h3 {
+.repo-slab h3 {
     display: block;
     margin: 0 0 6px;
     font-size: 1rem;
@@ -491,7 +487,6 @@ pre {
     .info-panel,
     .matrix-card,
     .manifest-item,
-    .contact-strip,
     .repo-slab,
     .gallery-note,
     .detail-card {
